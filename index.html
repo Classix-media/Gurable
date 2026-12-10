@@ -2,156 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Gurable benchmark</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FF0BC8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Gurable</title>
 <style>
-:root{--bg:#F2F2F4;--card:#fff;--tx:#1A1A1C;--mu:#6B6B72;--ln:#E2E2E6;--pk:#C4008F;--ok:#0A7A43;--no:#C8102E}
-@media(prefers-color-scheme:dark){:root{--bg:#181818;--card:#232326;--tx:#F2F2F4;--mu:#A0A0A8;--ln:#34343a;--pk:#FF4FD8;--ok:#4ADE80;--no:#FF6B81}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif;padding:20px 16px 48px;max-width:520px;margin-inline:auto}
-h1{font-size:28px;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}h1 b{color:var(--pk)}
-p{margin:0 0 12px}.mu{color:var(--mu);font-size:14px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:14px 0}
-button,label.b{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--pk);color:#fff;font:700 17px system-ui,sans-serif;text-align:center;padding:14px;margin:10px 0 0}
-@media(prefers-color-scheme:dark){button,label.b{color:#181818}}
-button.s,label.b{background:transparent;color:var(--tx);border:1px solid var(--ln);font-weight:600}
-button:disabled{opacity:.5}
-canvas{display:block;margin:0 auto;border-radius:12px;background:var(--bg)}
-.r{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.r:first-child{border:0}
-.r div:first-child{flex:1}.r small{display:block;color:var(--mu);font-size:13px}
-.st{font-weight:800;font-size:13px;min-width:44px;text-align:right}.P{color:var(--ok)}.F{color:var(--no)}.I,.W{color:var(--mu)}
-#ban{display:none;border-color:var(--no)}#info{font-size:13px;color:var(--mu);word-break:break-word}
+:root{--bg:#F2F2F4;--pn:#fff;--tx:#1A1A1C;--mu:#6B6B72;--ln:#E0E0E5;--pk:#C4008F;--on:#fff;--cv:#E4E4E8;--hd:linear-gradient(180deg,#FFDCF7,#FFB8EF 70%,#F2F2F4)}
+:root.d{--bg:#181818;--pn:#242427;--tx:#F2F2F4;--mu:#A0A0A8;--ln:#36363c;--pk:#FF4FD8;--on:#181818;--cv:#101012;--hd:linear-gradient(180deg,#6B1D5E,#3A1534 70%,#181818)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.sc{position:fixed;inset:0}.mu{color:var(--mu);font-size:14px}
+#sp{z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .4s}
+#sp img{width:96px;height:96px;border-radius:24px}.wm{font-size:30px;font-weight:800;letter-spacing:-.02em}.wm b{color:var(--pk)}
+#home{overflow:auto;padding:0 0 40px}
+.hd{background:var(--hd);padding:calc(env(safe-area-inset-top) + 20px) 20px 28px;display:flex;align-items:center;justify-content:space-between}
+.hd .wm{font-size:24px;display:flex;align-items:center;gap:10px}.hd img{width:40px;height:40px;border-radius:11px}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px}.ib:disabled{opacity:.3}
+.wrap{padding:0 20px;max-width:560px;margin:0 auto}
+.big{display:block;width:100%;min-height:72px;border-radius:20px;background:#4A0040;color:#fff;font-weight:800;font-size:19px;margin-top:-4px}
+:root.d .big{background:var(--pk);color:#181818}
+.sec{display:block;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--ln);background:var(--pn);font-weight:600;margin-top:10px}
+h2{font-size:15px;margin:26px 0 8px;color:var(--mu);font-weight:600}
+.pr{display:flex;align-items:center;gap:12px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:10px;margin-bottom:10px}
+.pr img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--cv)}.pr div{flex:1;min-width:0}.pr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr small{color:var(--mu)}
+#ed{display:none;flex-direction:column;background:var(--bg)}
+#tb{display:flex;align-items:center;gap:2px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--pn);border-bottom:1px solid var(--ln)}
+#nmw{flex:1;min-width:0;text-align:center}#nm{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sv{font-size:12px;color:var(--mu)}
+#st{flex:1;position:relative;background:var(--cv);touch-action:none;overflow:hidden}#cv{position:absolute;left:0;top:0}
+#cb{position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:4px 8px}
+#cb input{flex:1;accent-color:var(--pk);min-width:60px;height:44px}#cb button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+#tabs{display:flex;background:var(--pn);border-top:1px solid var(--ln);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+#tabs button{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mu);border-radius:14px}
+#tabs button.on{color:var(--pk)}#tabs button.soon{opacity:.45}
+#sc{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 62px);z-index:20;display:none}
+#sh{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--pn);border-radius:24px 24px 0 0;border:1px solid var(--ln);box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:10px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:62%;overflow:auto;transform:translateY(105%);transition:transform .2s}
+#sh.on{transform:none}#sh:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--ln);margin:0 auto 12px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{min-height:84px;border-radius:18px;border:1px solid var(--ln);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:600}
+.sg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin:6px 0 12px}.sg button{flex:1;min-height:44px;border-radius:11px;font-weight:600;color:var(--mu)}.sg button.on{background:var(--pn);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ly{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 4px 0 12px;border-radius:14px;border:1px solid transparent}.ly.on{border-color:var(--pk);background:var(--bg)}
+.ly span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ly button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}.off{opacity:.35}
+#ts{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1A1A1C;color:#fff;padding:12px 18px;border-radius:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}#ts.on{opacity:1}
 </style>
 </head>
 <body>
-<h1>Gura<b>ble.</b> benchmark</h1>
-<p class="mu">Version 3: the stress test now compares full-size layers with shrunk copies, and keeps going after a graphics memory loss. Open this on your phone and tap a Run button. The benchmark takes about two minutes, the stress test about two more. Keep the screen on and stay on this page.</p>
-<div class="card" id="ban"></div>
-<div class="card"><div id="info">Starting…</div></div>
-<canvas id="cv"></canvas>
-<button id="go">Run benchmark</button>
-<button id="sg">Run stress test</button>
-<button class="s" id="rl">Test save and reload</button>
-<label class="b">Optional: use my photo on all 10 layers<input id="ph" type="file" accept="image/*" hidden></label>
-<p class="mu" style="margin-top:12px">The last test makes a 4000 × 4000 px image, which is heavy. If your browser restarts, reopen this page. It will show where it stopped, and that counts as a result. The stress test keeps adding big layers until your phone slows or runs out of memory, so a restart there is expected on some phones. Graphics memory figures are our own estimate, because a browser cannot read the real number.</p>
-<div class="card" id="res"></div>
-<button class="s" id="cp">Copy results</button>
-<button class="s" id="rs">Clear saved results</button>
+<div class="sc" id="sp"><img src="icon-192.png" alt=""><div class="wm">Gura<b>ble.</b></div></div>
+<div class="sc" id="home">
+<div class="hd"><div class="wm"><img src="icon-192.png" alt=""><span>Gura<b>ble.</b></span></div><button class="ib" data-a="theme" aria-label="Switch light or dark" id="thb"></button></div>
+<div class="wrap"><button class="big" data-a="new">New project</button><button class="sec" data-a="openf">Open a project file</button><h2>Recent projects</h2><div id="rl"></div></div>
+</div>
+<div class="sc" id="ed">
+<div id="tb"><button class="ib" data-a="back" aria-label="Home" id="bk"></button><button class="ib" data-a="undo" aria-label="Undo" id="un"></button><button class="ib" data-a="redo" aria-label="Redo" id="re"></button><div id="nmw" data-a="name"><span id="nm"></span><span id="sv">Saved</span></div><button class="ib" data-a="export" aria-label="Export" id="ex"></button></div>
+<div id="st"><canvas id="cv"></canvas><div id="cb"><input type="range" id="op" min="5" max="100" aria-label="Opacity"><button data-a="edt" id="edb" aria-label="Edit text"></button><button data-a="dup" aria-label="Duplicate" id="dpb"></button><button data-a="delL" aria-label="Delete" id="dlb"></button></div></div>
+<div id="tabs"></div>
+</div>
+<div id="sc" data-a="close"></div><div id="sh"></div><div id="ts"></div>
+<input type="file" id="fi" accept="image/*" multiple hidden><input type="file" id="fo" hidden>
 <script>
-const $=s=>document.querySelector(s),LS='gurable.bench.',tick=()=>new Promise(r=>setTimeout(r,16)),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const ROWS=[['rf','Display refresh',''],['drag','Dragging 10 layers','30 fps or more (ideal 60)'],['zoom','Zoom and pan','30 fps or more (ideal 60)'],['grad','Gradient preview','300 ms or less (ideal 100)'],['blur','Blur preview','500 ms or less (ideal 250)'],['nblur','Blur at full size, for comparison','no target'],['glow','Glow preview','500 ms or less'],['undo','Apply and undo, 50 times','no leaks, no slowdown'],['e2','Export 2000 × 2000 PNG','15 s or less (ideal 10)'],['e4','Export 4000 × 4000 PNG','60 s or less (ideal 30)'],['ss','Stress: shrunk 1024 px copies (our plan)','smooth past the 600 MB line'],['s2','Stress: full-size 2000 px layers','for comparison'],['s4','Stress: full-size 4000 px layers','for comparison'],['plan','4 GB planning line, about 600 MB','shrunk copies hold the line'],['rl','Save, reload, restore','data comes back'],['ctx','WebGL context losses','0']];
-let R=JSON.parse(localStorage.getItem(LS+'r')||'{}'),gl,cv=$('#cv'),L=[],live=0,P={},loc={},pid=0,PX=new Uint8Array(4),lost=0,S0,Q1,Q2,W,H,QB,info='',mem=0,photo=null,CAP=2048;
-function save(){localStorage.setItem(LS+'r',JSON.stringify(R))}
-function draw(){$('#res').innerHTML=ROWS.map(([k,a,t])=>{const r=R[k],s=r?(r.ok===true?'P':r.ok===false?'F':'I'):'W';return`<div class="r"><div>${a}<small>${t?'Target: '+t+'. ':''}${r?r.txt:'Not run yet'}</small></div><div class="st ${s}">${{P:'PASS',F:'FAIL',I:'INFO',W:'…'}[s]}</div></div>`}).join('')}
-function set(k,txt,ok){R[k]={txt,ok:ok===undefined?null:ok};save();draw()}
-function prog(vs,fs){const p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);p._i=++pid;return p}
-const u=(p,n)=>loc[p._i+n]||(loc[p._i+n]=gl.getUniformLocation(p,n));
-function initGL(){
-const dpr=Math.min(devicePixelRatio||1,2),cw=Math.min(innerWidth-32,420);
-cv.style.width=cw+'px';cv.style.height=cw*1.25+'px';cv.width=W=Math.round(cw*dpr);cv.height=H=Math.round(cw*1.25*dpr);
-gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true});
-if(!gl)throw Error('WebGL is not available in this browser');
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost++});cv.addEventListener('webglcontextrestored',()=>{rst++;setup()});
-setup()}
-function setup(){loc={};pid=0;P={};live=0;mem=0;L=[];const PV='attribute vec2 a;varying vec2 v;void main(){v=a+.5;gl_Position=vec4(a*2.,0,1);}',PF='precision mediump float;varying vec2 v;uniform sampler2D t;';
-P.l=prog('attribute vec2 a;uniform vec2 uS,uO,uT,uP;uniform float uF,uSz,uR;uniform vec3 uV;varying vec2 v;void main(){float m=min(uS.x,uS.y);vec2 l=a*uSz;float c=cos(uR),s=sin(uR);l=vec2(l.x*c-l.y*s,l.x*s+l.y*c);vec2 p=uP*uS+l*m;p=(p-uS*.5)*uV.x+uS*.5+uV.yz*uS;vec2 q=(p-uO)/uT;gl_Position=vec4(q.x*2.-1.,uF*(1.-q.y*2.),0,1);v=a+.5;}',PF+'uniform float o;void main(){gl_FragColor=texture2D(t,v)*o;}');
-P.g=prog(PV,'precision mediump float;varying vec2 v;void main(){float k=clamp(dot(v-.5,vec2(.6,.8))+.5,0.,1.);vec3 c=k<.33?mix(vec3(1.,.04,.78),vec3(.4,.2,1.),k*3.):k<.66?mix(vec3(.4,.2,1.),vec3(.1,.8,1.),(k-.33)*3.):mix(vec3(.1,.8,1.),vec3(1.,.9,.3),(k-.66)*3.);gl_FragColor=vec4(c*.7,.7);}');
-P.b=prog(PV,PF+'uniform vec2 d;void main(){vec4 s=vec4(0);float w=0.;for(int i=-4;i<=4;i++){float f=float(i),k=exp(-f*f*.125);s+=texture2D(t,v+d*f)*k;w+=k;}gl_FragColor=s/w;}');
-P.h=prog(PV,PF+'void main(){vec4 c=texture2D(t,v);gl_FragColor=c*smoothstep(.55,.9,dot(c.rgb,vec3(.3,.6,.1)));}');
-P.c=prog(PV,PF+'uniform float k;void main(){gl_FragColor=texture2D(t,v)*k;}');
-QB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,QB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,.5]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-S0=mk(W,H);Q1=mk(W>>2,H>>2);Q2=mk(W>>2,H>>2);build(photo);
-const d=gl.getExtension('WEBGL_debug_renderer_info');
-info=`GPU: ${d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):'hidden'}. Max texture: ${gl.getParameter(gl.MAX_TEXTURE_SIZE)} px. Screen ${screen.width}×${screen.height}, ratio ${devicePixelRatio}. Cores: ${navigator.hardwareConcurrency||'?'}. RAM hint: ${navigator.deviceMemory?navigator.deviceMemory+' GB':'hidden'}. Canvas ${W}×${H}. ${navigator.userAgent}`;$('#info').textContent=info}
-function tex(w,h,img){const t=gl.createTexture();t._b=w*h*4;mem+=t._b;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(img)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
-function mk(w,h){const t=tex(w,h),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);live++;return{t,f,w,h}}
-const fr=t=>{gl.deleteTexture(t);mem-=t._b};function del(o){fr(o.t);gl.deleteFramebuffer(o.f);live--}
-function art(i,img){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.beginPath();x.roundRect?x.roundRect(0,0,1024,1024,140):x.rect(0,0,1024,1024);x.clip();
-if(img)x.drawImage(img,0,0,1024,1024);else{const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,`hsl(${i*36},80%,62%)`);g.addColorStop(1,`hsl(${i*36+60},85%,38%)`);x.fillStyle=g;x.fillRect(0,0,1024,1024);for(let k=0;k<14;k++){x.fillStyle=`hsla(${i*36+k*20},90%,${40+k*3}%,.35)`;x.beginPath();x.arc((i*173+k*251)%900+60,(i*97+k*313)%900+60,60+k*14,0,7);x.fill()}x.fillStyle='rgba(255,255,255,.9)';x.font='bold 220px sans-serif';x.fillText(i+1,60,300)}return c}
-function build(img){L.forEach(l=>fr(l.t));L=[];for(let i=0;i<10;i++)L.push({t:tex(1024,1024,art(i,img)),x:.15+(i*37%70)/100,y:.15+(i*53%70)/100,s:.5+(i*13%30)/100,r:i*.6,o:.92})}
-function scene(dst,sw,sh,ox,oy,w,h,fl,vw,tm){gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(.95,.95,.96,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const p=P.l;gl.useProgram(p);
-gl.uniform2f(u(p,'uS'),sw,sh);gl.uniform2f(u(p,'uO'),ox,oy);gl.uniform2f(u(p,'uT'),w,h);gl.uniform1f(u(p,'uF'),fl);gl.uniform3f(u(p,'uV'),vw[0],vw[1],vw[2]);gl.uniform1i(u(p,'t'),0);
-L.forEach((l,i)=>{const a=tm?Math.sin(tm/600+i)*.07:0,b=tm?Math.cos(tm/700+i*1.3)*.07:0;gl.uniform2f(u(p,'uP'),l.x+a,l.y+b);gl.uniform1f(u(p,'uSz'),l.s);gl.uniform1f(u(p,'uR'),l.r+(tm?tm/2000:0));gl.uniform1f(u(p,'o'),l.o);gl.bindTexture(gl.TEXTURE_2D,l.t);gl.drawArrays(5,0,4)})}
-const scr=(tm,vw)=>scene(null,W,H,0,0,W,H,1,vw||[1,0,0],tm);
-function pass(p,src,dst,fn){gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:H);gl.disable(gl.BLEND);gl.useProgram(p);gl.bindTexture(gl.TEXTURE_2D,src);gl.uniform1i(u(p,'t'),0);if(fn)fn(p);gl.drawArrays(5,0,4)}
-const copy=(s,d,k)=>pass(P.c,s.t||s,d,p=>gl.uniform1f(u(p,'k'),k||1));
-function blur(A,B,it,sp){for(let i=0;i<it;i++){pass(P.b,A.t,B,p=>gl.uniform2f(u(p,'d'),sp/A.w,0));pass(P.b,B.t,A,p=>gl.uniform2f(u(p,'d'),0,sp/A.h))}}
-const sync=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,PX);
-async function med(n,fn){fn();sync();const a=[];for(let i=0;i<n;i++){const t=performance.now();fn();sync();a.push(performance.now()-t);await tick()}return a.sort((x,y)=>x-y)[a.length>>1]}
-function loop(ms,fn){return new Promise(res=>{const d=[];let p=0,s=0;(function f(t){if(!s)s=t;if(p)d.push(t-p);p=t;fn(t-s);if(t-s<ms)requestAnimationFrame(f);else res(d)})(performance.now())})}
-function stats(d){d=d.slice(2);const m=d.reduce((a,b)=>a+b,0)/d.length;let sl=0,run=0,best=0;d.forEach(x=>{if(x>41.7){sl++;best=Math.max(best,++run)}else run=0});return{fps:1000/m,w:Math.max(...d),sl:100*sl/d.length,run:best}}
-const fmt=s=>`${s.fps.toFixed(1)} fps average, worst frame ${s.w.toFixed(0)} ms, ${s.sl.toFixed(0)}% of frames under 24 fps`;
-const heap=()=>performance.memory?performance.memory.usedJSHeapSize/1048576:null;
-async function exp(S){const T=1024,t0=performance.now(),f=mk(T,T),px=new Uint8Array(T*T*4),out=document.createElement('canvas');out.width=out.height=S;const o=out.getContext('2d');if(!o){del(f);return{txt:'The browser could not allocate a canvas this large',ok:false}}
-for(let y=0;y<S;y+=T)for(let x=0;x<S;x+=T){const w=Math.min(T,S-x),h=Math.min(T,S-y);scene(f,S,S,x,y,w,h,-1,[1,0,0],0);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);o.putImageData(new ImageData(new Uint8ClampedArray(px.buffer,0,w*h*4),w,h),x,y);await tick()}
-del(f);const b=await new Promise(r=>out.toBlob(r,'image/png'));out.width=out.height=0;const ms=performance.now()-t0;return b?{ms,txt:`${(ms/1000).toFixed(1)} s, file ${(b.size/1048576).toFixed(1)} MB`}:{txt:'The browser could not encode the PNG',ok:false}}
-let rst=0;
-async function recover(){const r=rst;for(let i=0;i<50&&(gl.isContextLost()||rst===r);i++)await wait(100);return !gl.isContextLost()}
-async function stress(S,k,cp){
-const Z=cp?Math.min(S,1024):S,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d');
-if(photo)x.drawImage(photo,0,0,Z,Z);else{const g=x.createLinearGradient(0,0,Z,Z);g.addColorStop(0,'#ff0bc8');g.addColorStop(1,'#1e88ff');x.fillStyle=g;x.fillRect(0,0,Z,Z);for(let i=0;i<60;i++){x.fillStyle=`hsla(${i*23},85%,55%,.4)`;x.beginPath();x.arc(Z*(i*37%100)/100,Z*(i*61%100)/100,Z*.05,0,7);x.fill()}}
-let big=[],base=mem,why='it reached the test limit',okN=0,okMB=0,plan=null,at40=null,rec=false;
-while(mem-base<CAP*1048576&&big.length<160){
-try{for(let j=0;j<8;j++)big.push(tex(Z,Z,c))}catch(e){rec=gl.isContextLost();why=rec?'the phone dropped the graphics connection':'the phone ran out of graphics memory';break}
-const n=big.length,est=(mem-base)/1048576,fp=[];
-for(let q=0;q<3;q++)fp.push(stats(await loop(300,tm=>{scene(null,W,H,0,0,W,H,1,[1,0,0],tm);big.forEach((t,i)=>{gl.uniform2f(u(P.l,'uP'),.2+(i*37%60)/100,.2+(i*53%60)/100);gl.uniform1f(u(P.l,'uSz'),.4);gl.uniform1f(u(P.l,'uR'),i*.3+tm/3000);gl.uniform1f(u(P.l,'o'),.5);gl.bindTexture(gl.TEXTURE_2D,t);gl.drawArrays(5,0,4)})})).fps);
-fp.sort((a,b)=>a-b);const f=fp[1];
-if(gl.isContextLost()){rec=true;why=`the phone dropped the graphics connection at about ${est.toFixed(0)} MB`;break}
-if(gl.getError()===gl.OUT_OF_MEMORY){why='the phone ran out of graphics memory';break}
-if(f>=30){okN=n;okMB=est}
-if(n===40)at40=f;
-if(plan===null&&est>=600)plan={n,fps:f,ok:f>=30};
-set(k,`${n} layers, about ${est.toFixed(0)} MB, ${f.toFixed(0)} fps so far`);
-if(f<24){why='it slowed below 24 fps';break}
-await tick()}
-c.width=c.height=0;
-if(rec){if(!await recover())throw Error('graphics could not restart after the memory loss')}else big.forEach(fr);
-set(k,`Smooth (30 fps or more) up to ${okN} layers, about ${okMB.toFixed(0)} MB. At 40 layers: ${at40===null?'not reached':at40.toFixed(0)+' fps'}. It stopped because ${why}.${rec||mem===base?'':' Memory was not fully released.'}`);
-return plan}
-async function runStress(){const g=$('#go'),b=$('#sg');g.disabled=b.disabled=true;$('#ban').style.display='none';['s2','s4','ss','plan','ctx'].forEach(k=>delete R[k]);lost=0;save();draw();let p2,p4,ps,l0=0;
-try{
-await stage('Stress, shrunk 1024 px copies',async()=>{ps=await stress(2000,'ss',1);l0=lost});
-await stage('Stress, full-size 2000 px layers',async()=>{p2=await stress(2000,'s2')});
-await stage('Stress, full-size 4000 px layers',async()=>{p4=await stress(4000,'s4')});
-const f=p=>p?`${p.n} layers at ${p.fps.toFixed(0)} fps`:'not reached';
-set('plan',`At the 600 MB line: shrunk copies, ${f(ps)}. Full-size 2000 px, ${f(p2)}. Full-size 4000 px, ${f(p4)}.`,!!(ps&&ps.ok));
-set('ctx',`${lost} lost in total, ${l0} during the shrunk-copy run (the full-size runs push until the phone gives up)`,l0==0);localStorage.setItem(LS+'s','done')}
-catch(e){set('ctx',String(e.message||e),false);localStorage.setItem(LS+'s','done')}
-scr(0);g.disabled=b.disabled=false;g.textContent='Run benchmark';b.textContent='Run stress test again'}
-const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('gurable-bench',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
-async function rlSave(){const t0=performance.now(),b=new Uint8Array(20<<20);for(let i=0;i<b.length;i+=4096)b[i]=(i/4096)&255;
-try{const d=await idb();await new Promise((res,rej)=>{const x=d.transaction('p','readwrite');x.objectStore('p').put(b.buffer,'proj');x.oncomplete=res;x.onerror=()=>rej(x.error)});localStorage.setItem(LS+'rl',JSON.stringify({ms:performance.now()-t0}));location.reload()}
-catch(e){set('rl','Could not save: '+e.message,false)}}
-async function rlCheck(){const m=localStorage.getItem(LS+'rl');if(!m)return;localStorage.removeItem(LS+'rl');const w=JSON.parse(m),t0=performance.now();
-try{const d=await idb(),b=await new Promise((res,rej)=>{const q=d.transaction('p').objectStore('p').get('proj');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});let ok=!!b&&b.byteLength==20<<20;if(ok){const v=new Uint8Array(b);for(let i=0;i<v.length;i+=4096)if(v[i]!==((i/4096)&255)){ok=false;break}}
-set('rl',ok?`Saved 20 MB in ${w.ms.toFixed(0)} ms, reloaded the page, and got it back intact in ${(performance.now()-t0).toFixed(0)} ms`:'The saved data did not come back intact after the reload',ok)}
-catch(e){set('rl','Could not read the saved data: '+e.message,false)}}
-async function stage(n,fn){localStorage.setItem(LS+'s',n);$('#go').textContent='Running: '+n+'…';await tick();await fn();if(gl.isContextLost())throw Error('WebGL context was lost during '+n);await wait(400)}
-async function run(){$('#go').disabled=true;R={};save();draw();$('#ban').style.display='none';
-try{
-await stage('Display refresh',async()=>{const d=(await loop(600,()=>scr(0))).slice(2).sort((a,b)=>a-b);set('rf',`About ${Math.round(1000/d[d.length>>1])} Hz`)});
-await stage('Dragging',async()=>{const s=stats(await loop(3000,t=>scr(t)));set('drag',fmt(s),s.fps>=30&&s.run<=15)});
-await stage('Zoom and pan',async()=>{const s=stats(await loop(3000,t=>{scr(0,[1+.9*(Math.sin(t/800)*.5+.5),Math.sin(t/1100)*.12,Math.cos(t/900)*.12])}));set('zoom',fmt(s),s.fps>=30&&s.run<=15)});
-await stage('Gradient preview',async()=>{const m=await med(10,()=>{scr(0);gl.enable(gl.BLEND);gl.useProgram(P.g);gl.drawArrays(5,0,4)});set('grad',`${m.toFixed(0)} ms (scene plus gradient)`,m<=300)});
-await stage('Blur preview',async()=>{const m=await med(8,()=>{scene(S0,W,H,0,0,W,H,1,[1,0,0],0);copy(S0,Q1);blur(Q1,Q2,2,3);copy(Q1,null)});set('blur',`${m.toFixed(0)} ms (shrunk blur)`,m<=500);
-const A=mk(W,H),B=mk(W,H),n=await med(4,()=>{scene(S0,W,H,0,0,W,H,1,[1,0,0],0);copy(S0,A);blur(A,B,2,3);copy(A,null)});del(A);del(B);set('nblur',`${n.toFixed(0)} ms (same blur at full size)`)});
-await stage('Glow preview',async()=>{const m=await med(8,()=>{scene(S0,W,H,0,0,W,H,1,[1,0,0],0);pass(P.h,S0.t,Q1);blur(Q1,Q2,2,3);copy(S0,null);gl.enable(gl.BLEND);gl.blendFunc(1,1);gl.useProgram(P.c);gl.bindTexture(gl.TEXTURE_2D,Q1.t);gl.uniform1f(u(P.c,'k'),1);gl.drawArrays(5,0,4)});set('glow',`${m.toFixed(0)} ms`,m<=500)});
-await stage('Apply and undo',async()=>{const base=live,h0=heap(),t=[],hist=[];for(let i=0;i<50;i++){const t0=performance.now();hist.push(i);scene(S0,W,H,0,0,W,H,1,[1,0,0],0);const a=mk(W>>1,H>>1),b=mk(W>>1,H>>1);copy(S0,a);blur(a,b,1,3);sync();del(a);del(b);hist.pop();t.push(performance.now()-t0);if(i%5==4)await tick()}
-const av=(x,y)=>t.slice(x,y).reduce((p,q)=>p+q,0)/10,r=av(40,50)/av(0,10),h1=heap(),g=h0===null?null:h1-h0,lk=live-base;set('undo',`${lk} leaked GPU objects, speed ratio ${r.toFixed(2)}x${g===null?', heap not readable here':', JS heap '+(g>=0?'+':'')+g.toFixed(1)+' MB'}`,lk==0&&r<1.5&&(g===null||g<40))});
-await stage('Export 2000',async()=>{const r=await exp(2000);set('e2',r.txt,r.ok===false?false:r.ms<=15000)});
-await stage('Export 4000',async()=>{const r=await exp(4000);set('e4',r.txt,r.ok===false?false:r.ms<=60000)});
-set('ctx',lost+' lost',lost==0);localStorage.setItem(LS+'s','done')}
-catch(e){set('ctx',String(e.message||e),false);localStorage.setItem(LS+'s','done')}
-scr(0);$('#go').disabled=false;$('#go').textContent='Run again'}
-function report(){return 'Gurable benchmark report\n'+new Date().toISOString()+'\n'+info+'\n\n'+ROWS.map(([k,a,t])=>{const r=R[k];return a+': '+(r?r.txt+(r.ok===true?' [PASS]':r.ok===false?' [FAIL]':''):'not run')+(t?' (target: '+t+')':'')}).join('\n')+(localStorage.getItem(LS+'s')!=='done'&&localStorage.getItem(LS+'s')?'\nSTOPPED DURING: '+localStorage.getItem(LS+'s'):'')}
-$('#cp').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);$('#cp').textContent='Copied. Paste it to Claude'}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='width:100%;height:160px';$('#cp').after(a);a.select();$('#cp').textContent='Select the text above and copy it'}};
-$('#rs').onclick=()=>{R={};localStorage.removeItem(LS+'s');save();draw();$('#ban').style.display='none'};
-$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{photo=i;build(i);scr(0)};i.src=URL.createObjectURL(f)};
-$('#go').onclick=run;$('#sg').onclick=runStress;$('#rl').onclick=rlSave;
-try{initGL();scr(0)}catch(e){$('#info').textContent='Problem: '+e.message;$('#go').disabled=true}
-const ls=localStorage.getItem(LS+'s');if(ls&&ls!=='done'){const b=$('#ban');b.style.display='block';b.innerHTML='<b>The last run stopped during “'+ls+'”.</b> The page probably restarted or crashed. That counts as a result. Partial results are below.'}
-draw();rlCheck();
+const EXT='grb',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={plus:'<path d="M12 5v14M5 12h14"/>',layers:'<path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/>',cut:'<circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/>',adj:'<path d="M4 8h16M4 16h16M9 5v6M15 13v6"/>',fx:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',redo:'<path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/>',exp:'<path d="M12 3v12M7 8l5-5 5 5M5 15v5h14v-5"/>',back:'<path d="M15 5l-7 7 7 7"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',up:'<path d="M6 15l6-6 6 6"/>',dn:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',dup:'<path d="M8 8h11v11H8zM5 16V5h11"/>',img:'<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',rect:'<path d="M5 6h14v12H5z"/>',ell:'<circle cx="12" cy="12" r="8"/>',edit:'<path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const th=()=>{const t=localStorage.g_th;document.documentElement.classList.toggle('d',t?t==='d':matchMedia('(prefers-color-scheme:dark)').matches)};
+let DB,P=null,BM={},BL={},sel=null,Hs=[],hi=-1,V={x:0,y:0,z:1},aw=0,ah=0,dpr=1,cur=null,fmt='png',qi=0,gx=0,gy=0,G=null,q=0,st,tt;const ptr=new Map(),cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#st');
+const dbo=()=>new Promise((r,j)=>{const o=indexedDB.open('gurable',1);o.onupgradeneeded=()=>{o.result.createObjectStore('p');o.result.createObjectStore('b')};o.onsuccess=()=>r(DB=o.result);o.onerror=()=>j(o.error)});
+const tx=(s,m,f)=>new Promise((r,j)=>{const t=DB.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>j(t.error)});
+const put=(s,k,v)=>tx(s,'readwrite',o=>o.put(v,k)),get=(s,k)=>tx(s,'readonly',o=>o.get(k)),rm=(s,k)=>tx(s,'readwrite',o=>o.delete(k)),all=s=>tx(s,'readonly',o=>o.getAll());
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
+async function loadBM(b){let m=await createImageBitmap(b);const M=Math.max(m.width,m.height);if(M>2048){const k=2048/M,r=await createImageBitmap(b,{resizeWidth:Math.round(m.width*k),resizeHeight:Math.round(m.height*k),resizeQuality:'high'});m.close();m=r}return m}
+function dl(c,l){if(l.t==='img'&&!BM[l.src])return;c.save();c.translate(l.x,l.y);c.rotate(l.r);c.scale(l.s,l.s);c.globalAlpha=l.o;
+if(l.t==='img')c.drawImage(BM[l.src],-l.w/2,-l.h/2,l.w,l.h);else if(l.t==='shape'){c.fillStyle=l.f;c.beginPath();l.sh==='ell'?c.ellipse(0,0,l.w/2,l.h/2,0,0,7):c.rect(-l.w/2,-l.h/2,l.w,l.h);c.fill()}
+else{c.fillStyle=l.f;c.font=`700 ${l.z}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(l.tx,0,0)}c.restore()}
+function rcan(sc){const c=document.createElement('canvas');c.width=Math.round(P.W*sc);c.height=Math.round(P.H*sc);const x=c.getContext('2d');x.scale(sc,sc);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,P.W,P.H);P.layers.forEach(l=>l.v&&dl(x,l));return c}
+function geo(l){const c=Math.cos(l.r),s=Math.sin(l.r),a=l.w*l.s/2,b=l.h*l.s/2,f=(u,v)=>[V.x+(l.x+u*c-v*s)*V.z,V.y+(l.y+u*s+v*c)*V.z],cs=[f(-a,-b),f(a,-b),f(a,b),f(-a,b)],tc=[(cs[0][0]+cs[1][0])/2,(cs[0][1]+cs[1][1])/2];return{cs,ce:[V.x+l.x*V.z,V.y+l.y*V.z],kn:[tc[0]+30*s,tc[1]-30*c],tc}}
+const SEL='#2D7BFF',cur_=()=>P&&P.layers.find(l=>l.id===sel);
+function render(){if(!P)return;const c=cx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,aw,ah);c.save();c.translate(V.x,V.y);c.scale(V.z,V.z);c.imageSmoothingQuality='high';
+c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=18;c.fillStyle='#fff';c.fillRect(0,0,P.W,P.H);c.shadowColor='transparent';c.beginPath();c.rect(0,0,P.W,P.H);c.clip();P.layers.forEach(l=>l.v&&dl(c,l));c.restore();
+c.lineWidth=1;c.strokeStyle='#FF0BC8';c.beginPath();if(gx){c.moveTo(V.x+P.W/2*V.z,V.y);c.lineTo(V.x+P.W/2*V.z,V.y+P.H*V.z)}if(gy){c.moveTo(V.x,V.y+P.H/2*V.z);c.lineTo(V.x+P.W*V.z,V.y+P.H/2*V.z)}c.stroke();
+const l=cur_();if(l&&l.v){const g=geo(l);c.strokeStyle=SEL;c.beginPath();g.cs.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.moveTo(g.tc[0],g.tc[1]);c.lineTo(g.kn[0],g.kn[1]);c.stroke();c.fillStyle='#fff';
+g.cs.forEach(p=>{c.fillRect(p[0]-4,p[1]-4,8,8);c.strokeRect(p[0]-4,p[1]-4,8,8)});c.beginPath();c.arc(g.kn[0],g.kn[1],5,0,7);c.fill();c.stroke()}}
+const rq=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;render()})}};
+function rs(){const r=stage.getBoundingClientRect();aw=r.width;ah=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(aw*dpr);cv.height=Math.round(ah*dpr);cv.style.width=aw+'px';cv.style.height=ah+'px';render()}
+function fit(){V.z=Math.min((aw-32)/P.W,(ah-110)/P.H);V.x=(aw-P.W*V.z)/2;V.y=(ah-110-P.H*V.z)/2+16}
+const snap=()=>JSON.stringify([P.layers,sel]);
+function commit(){Hs=Hs.slice(0,hi+1);Hs.push(snap());if(Hs.length>60)Hs.shift();hi=Hs.length-1;ui();save();render()}
+function rest(){const[L,s]=JSON.parse(Hs[hi]);P.layers=L;sel=s;ui();render();save()}
+function save(){$('#sv').textContent='Saving…';clearTimeout(st);st=setTimeout(flush,1200)}
+async function flush(){if(!P)return;clearTimeout(st);P.upd=Date.now();const th=rcan(160/Math.max(P.W,P.H)).toDataURL('image/jpeg',.7);await put('p',P.id,{id:P.id,name:P.name,W:P.W,H:P.H,layers:P.layers,upd:P.upd,th});$('#sv').textContent='Saved'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function ui(){$('#un').disabled=hi<1;$('#re').disabled=hi>=Hs.length-1;const l=cur_();$('#cb').style.display=l?'flex':'none';if(l){$('#op').value=Math.round(l.o*100);$('#edb').style.display=l.t==='text'?'flex':'none'}
+$('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a==='tab:'+cur));if(cur==='layers')sheet(null,1)}
+function addL(o){const l={id:uid(),x:P.W/2,y:P.H/2,s:1,r:0,o:1,v:1,...o};P.layers.push(l);sel=l.id;commit()}
+async function addImg(f){try{const id=uid(),bm=await loadBM(f);BM[id]=bm;BL[id]=f;await put('b',P.id+':'+id,f);addL({t:'img',nm:(f.name||'Image').slice(0,24),src:id,mt:f.type,w:bm.width,h:bm.height,s:Math.min(.7*P.W/bm.width,.7*P.H/bm.height,1.5)})}catch(e){toast('That image could not be opened')}}
+function txtL(tx){let z=Math.round(P.W/9),w;cx.font=`700 ${z}px system-ui,sans-serif`;w=cx.measureText(tx).width;if(w>P.W*.8){z=Math.floor(z*P.W*.8/w);cx.font=`700 ${z}px system-ui,sans-serif`;w=cx.measureText(tx).width}return{tx,z,w:Math.ceil(w)+8,h:Math.round(z*1.3)}}
+const SH={
+add:()=>`<div class="gr"><button class="tl" data-a="img">${ic('img',28)}Image</button><button class="tl" data-a="txt">${ic('txt',28)}Text</button><button class="tl" data-a="rect">${ic('rect',28)}Rectangle</button><button class="tl" data-a="ell">${ic('ell',28)}Circle</button></div>`,
+layers:()=>P.layers.length?[...P.layers].reverse().map(l=>`<div class="ly ${l.id===sel?'on':''}" data-a="selL:${l.id}">${ic(l.t==='img'?'img':l.t==='text'?'txt':l.sh==='ell'?'ell':'rect',20)}<span>${esc(l.nm)}</span><button class="${l.v?'':'off'}" data-a="eye:${l.id}" aria-label="Show or hide">${ic('eye',20)}</button><button data-a="up:${l.id}" aria-label="Bring forward">${ic('up',20)}</button><button data-a="dn:${l.id}" aria-label="Send back">${ic('dn',20)}</button></div>`).join(''):'<p class="mu">No layers yet. Tap Add to start.</p>',
+np:()=>`<div class="gr">${[['Square',1080,1080],['Portrait',1080,1350],['Story',1080,1920],['Landscape',1920,1080]].map(([n,w,h])=>`<button class="tl" data-a="newp:${w}:${h}"><b>${n}</b><span class="mu">${w} × ${h}</span></button>`).join('')}</div>`,
+ex:()=>`<div class="sg">${['png','jpg'].map(f=>`<button class="${fmt===f?'on':''}" data-a="fmt:${f}">${f.toUpperCase()}</button>`).join('')}</div><div class="sg">${['Ultra','Good','Medium'].map((n,i)=>`<button class="${qi===i?'on':''}" data-a="qi:${i}">${n}</button>`).join('')}</div><p class="mu">${fmt==='png'?'Lossless. Exports at '+Math.round(P.W*[1,.75,.5][qi])+' × '+Math.round(P.H*[1,.75,.5][qi])+' px.':'Exports at '+P.W+' × '+P.H+' px. Ultra is the highest JPG quality.'}</p><button class="big" data-a="go">Save image</button><button class="sec" data-a="grb">Save project file (.${EXT})</button>`};
+function sheet(n,keep){if(!keep)cur=cur===n?null:n;const s=$('#sh');if(!cur||!SH[cur]){s.classList.remove('on');$('#sc').style.display='none';cur=null;return}s.innerHTML=SH[cur]();s.classList.add('on');$('#sc').style.display='block'}
+function show(s){$('#home').style.display=s==='home'?'block':'none';$('#ed').style.display=s==='ed'?'flex':'none'}
+async function home(){const a=(await all('p')).sort((x,y)=>y.upd-x.upd);$('#rl').innerHTML=a.length?a.map(p=>`<div class="pr" data-a="proj:${p.id}"><img alt="" src="${p.th||''}"><div><b>${esc(p.name)}</b><small>${p.W} × ${p.H}, ${new Date(p.upd).toLocaleDateString()}</small></div><button class="ib" data-a="del:${p.id}" aria-label="Delete project">${ic('trash',20)}</button></div>`).join(''):'<p class="mu">Nothing here yet. Tap New project to start.</p>';$('#thb').innerHTML=ic('moon')}
+async function start(p){P=p;sel=null;Hs=[snap()];hi=0;show('ed');rs();fit();$('#nm').textContent=P.name;ui();render()}
+async function openP(id){const p=await get('p',id);BM={};BL={};for(const l of p.layers)if(l.t==='img'&&!BM[l.src]){try{const b=await get('b',id+':'+l.src);BL[l.src]=b;BM[l.src]=await loadBM(b)}catch(e){}}await start({id:p.id,name:p.name,W:p.W,H:p.H,layers:p.layers})}
+async function deliver(b,n){const f=new File([b],n,{type:b.type||'application/octet-stream'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4)}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(fs){const en=new TextEncoder(),A=[],C=[];let o=0;for(const f of fs){const n=en.encode(f.n),c=crc(f.d),h=new DataView(new ArrayBuffer(30)),g=new DataView(new ArrayBuffer(46));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,n.length,true);A.push(new Uint8Array(h.buffer),n,f.d);
+g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint32(16,c,true);g.setUint32(20,f.d.length,true);g.setUint32(24,f.d.length,true);g.setUint16(28,n.length,true);g.setUint32(42,o,true);C.push(new Uint8Array(g.buffer),n);o+=30+n.length+f.d.length}
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,C.reduce((a,b)=>a+b.length,0),true);e.setUint32(16,o,true);return new Blob([...A,...C,new Uint8Array(e.buffer)],{type:'application/octet-stream'})}
+async function unzip(b){const u=new Uint8Array(await b.arrayBuffer()),v=new DataView(u.buffer);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('This is not a Gurable file');const n=v.getUint16(e+10,true),out={};let p=v.getUint32(e+16,true);
+for(let i=0;i<n;i++){const sz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));if(v.getUint16(p+10,true)!==0)throw Error('This file uses a format Gurable cannot read');const d=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);out[nm]=u.subarray(d,d+sz);p+=46+nl+xl+cl}return out}
+async function saveGrb(){await flush();const fs=[{n:'project.json',d:new TextEncoder().encode(JSON.stringify({app:'gurable',v:1,name:P.name,W:P.W,H:P.H,layers:P.layers}))}];for(const l of P.layers)if(l.t==='img'&&BL[l.src]&&!fs.some(f=>f.n==='assets/'+l.src))fs.push({n:'assets/'+l.src,d:new Uint8Array(await BL[l.src].arrayBuffer())});await deliver(zip(fs),P.name.replace(/[^\w -]/g,'')+'.'+EXT)}
+async function openGrb(f){try{const z=await unzip(f),j=JSON.parse(new TextDecoder().decode(z['project.json']));if(j.app!=='gurable')throw Error('This is not a Gurable project');if(j.v>1)throw Error('This project needs a newer Gurable');const id=uid();for(const l of j.layers)if(l.t==='img'&&z['assets/'+l.src])await put('b',id+':'+l.src,new Blob([z['assets/'+l.src]],{type:l.mt||''}));await put('p',id,{id,name:j.name,W:j.W,H:j.H,layers:j.layers,upd:Date.now(),th:''});await openP(id);flush()}catch(e){toast(e.message||'That file could not be opened')}}
+async function exportImg(){const sc=fmt==='png'?[1,.75,.5][qi]:1,c=rcan(sc),t=fmt==='png'?'image/png':'image/jpeg';c.toBlob(async b=>{if(!b)return toast('The image is too large for this phone');await deliver(b,P.name.replace(/[^\w -]/g,'')+'.'+fmt);toast('Saved, '+(b.size/1048576).toFixed(1)+' MB')},t,[.98,.9,.75][qi])}
+const mv=(id,d)=>{const i=P.layers.findIndex(l=>l.id===id),j=i+d;if(j<0||j>=P.layers.length)return;[P.layers[i],P.layers[j]]=[P.layers[j],P.layers[i]];commit();sheet(null,1)};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x,y]=b.dataset.a.split(':'),l=P&&cur_();if(a==='del')e.stopPropagation();
+switch(a){
+case'theme':localStorage.g_th=document.documentElement.classList.contains('d')?'l':'d';th();break;
+case'new':cur='np';sheet('np',1);break;case'newp':{const id=uid();BM={};BL={};cur=null;sheet();await start({id,name:'Untitled',W:+x,H:+y,layers:[]});flush();break}
+case'openf':$('#fo').click();break;case'proj':openP(x);break;
+case'del':if(confirm('Delete this project? This cannot be undone.')){const p=await get('p',x);for(const l of p.layers)if(l.src)await rm('b',x+':'+l.src);await rm('p',x);home()}break;
+case'back':await flush();P=null;cur=null;sheet();show('home');home();break;
+case'undo':if(hi>0){hi--;rest()}break;case'redo':if(hi<Hs.length-1){hi++;rest()}break;
+case'name':{const n=prompt('Project name',P.name);if(n){P.name=n.slice(0,40);$('#nm').textContent=P.name;save()}break}
+case'tab':cur===x?(cur=null,sheet()):(cur=x,sheet(x,1));ui();break;case'soon':toast('Coming in the next milestone');break;
+case'export':cur='ex';sheet('ex',1);ui();break;case'close':cur=null;sheet();ui();break;
+case'img':$('#fi').click();break;
+case'txt':{const t=prompt('Type your text','Hello');if(t){cur=null;sheet();addL({t:'text',nm:t.slice(0,20),f:'#1A1A1C',...txtL(t)})}break}
+case'rect':case'ell':cur=null;sheet();addL({t:'shape',sh:a,nm:a==='rect'?'Rectangle':'Circle',f:'#FF0BC8',w:Math.min(P.W,P.H)*.4,h:Math.min(P.W,P.H)*.4});break;
+case'selL':sel=x;ui();render();break;case'eye':e.stopPropagation();P.layers.find(q=>q.id===x).v^=1;commit();sheet(null,1);break;
+case'up':e.stopPropagation();mv(x,1);break;case'dn':e.stopPropagation();mv(x,-1);break;
+case'dup':if(l){const c={...l,id:uid(),x:l.x+P.W*.04,y:l.y+P.W*.04,nm:l.nm};P.layers.push(c);sel=c.id;commit()}break;
+case'delL':if(l){P.layers=P.layers.filter(q=>q!==l);sel=null;commit()}break;
+case'edt':if(l){const t=prompt('Edit text',l.tx);if(t){Object.assign(l,txtL(t),{nm:t.slice(0,20)});commit()}}break;
+case'fmt':fmt=x;sheet(null,1);break;case'qi':qi=+x;sheet(null,1);break;case'go':exportImg();break;case'grb':saveGrb();break}});
+$('#fi').onchange=async e=>{cur=null;sheet();for(const f of e.target.files)await addImg(f);e.target.value=''};$('#fo').onchange=e=>{if(e.target.files[0])openGrb(e.target.files[0]);e.target.value=''};
+$('#op').oninput=e=>{const l=cur_();if(l){l.o=e.target.value/100;rq()}};$('#op').onchange=()=>commit();
+const pos=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function hit(p){const X=(p[0]-V.x)/V.z,Y=(p[1]-V.y)/V.z,sl=12/V.z;for(let i=P.layers.length-1;i>=0;i--){const l=P.layers[i];if(!l.v)continue;const dx=X-l.x,dy=Y-l.y,c=Math.cos(-l.r),s=Math.sin(-l.r);if(Math.abs(dx*c-dy*s)<=l.w*l.s/2+sl&&Math.abs(dx*s+dy*c)<=l.h*l.s/2+sl)return l}return null}
+stage.addEventListener('pointerdown',e=>{if(!P||e.target.closest('#cb'))return;stage.setPointerCapture(e.pointerId);ptr.set(e.pointerId,pos(e));if(cur){cur=null;sheet();ui()}
+if(ptr.size===2){const[a,b]=[...ptr.values()];G={m:'pz',d0:dist(a,b),c0:[(a[0]+b[0])/2,(a[1]+b[1])/2],v0:{...V}};return}
+const p=pos(e),l=cur_();if(l){const g=geo(l);if(dist(p,g.kn)<24){G={m:'ro',a0:Math.atan2(p[1]-g.ce[1],p[0]-g.ce[0])-l.r};return}if(g.cs.some(c=>dist(p,c)<24)){G={m:'sc',s0:l.s,d0:dist(p,g.ce)};return}}
+const h=hit(p);if(h){sel=h.id;G={m:'mv',p0:p,x0:h.x,y0:h.y,ch:0}}else{sel=null;G={m:'pn',p0:p,v0:{...V}}}ui();render()});
+stage.addEventListener('pointermove',e=>{if(!G||!ptr.has(e.pointerId))return;const p=pos(e);ptr.set(e.pointerId,p);const l=cur_();
+if(G.m==='pz'&&ptr.size===2){const[a,b]=[...ptr.values()],z=Math.max(.05,Math.min(8,G.v0.z*dist(a,b)/G.d0)),c=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=[(G.c0[0]-G.v0.x)/G.v0.z,(G.c0[1]-G.v0.y)/G.v0.z];V.z=z;V.x=c[0]-k[0]*z;V.y=c[1]-k[1]*z}
+else if(G.m==='pn'){V.x=G.v0.x+p[0]-G.p0[0];V.y=G.v0.y+p[1]-G.p0[1]}
+else if(l&&G.m==='mv'){let x=G.x0+(p[0]-G.p0[0])/V.z,y=G.y0+(p[1]-G.p0[1])/V.z;gx=Math.abs(x-P.W/2)<6/V.z;gy=Math.abs(y-P.H/2)<6/V.z;if(gx)x=P.W/2;if(gy)y=P.H/2;l.x=x;l.y=y;G.ch=1}
+else if(l&&G.m==='sc'){l.s=Math.max(.02,Math.min(50,G.s0*dist(p,geo(l).ce)/G.d0));G.ch=1}
+else if(l&&G.m==='ro'){const c=geo(l).ce;l.r=Math.atan2(p[1]-c[1],p[0]-c[0])-G.a0;G.ch=1}rq()});
+const up=e=>{ptr.delete(e.pointerId);if(!G)return;const g=G;if(ptr.size<2)G=null;gx=gy=0;if(g.ch)commit();else rq()};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+addEventListener('resize',()=>{if(P)rs()});
+$('#tabs').innerHTML=[['add','plus','Add'],['layers','layers','Layers'],['cut','cut','Cutout'],['adj','adj','Adjust'],['fx','fx','FX']].map(([k,i,n])=>`<button data-a="${['add','layers'].includes(k)?'tab:'+k:'soon'}" class="${['add','layers'].includes(k)?'':'soon'}">${ic(i)}${n}</button>`).join('');
+$('#bk').innerHTML=ic('back');$('#un').innerHTML=ic('undo');$('#re').innerHTML=ic('redo');$('#ex').innerHTML=ic('exp');$('#edb').innerHTML=ic('edit');$('#dpb').innerHTML=ic('dup');$('#dlb').innerHTML=ic('trash');
+th();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(!localStorage.g_th)th()});
+(async()=>{try{await dbo();await home()}catch(e){toast('Saving is not available in this browser')}setTimeout(()=>{$('#sp').style.opacity=0;setTimeout(()=>$('#sp').remove(),420)},1100)})();
+try{navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
 </body>
 </html>
