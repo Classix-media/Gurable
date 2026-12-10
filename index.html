@@ -26,20 +26,22 @@ canvas{display:block;margin:0 auto;border-radius:12px;background:var(--bg)}
 </head>
 <body>
 <h1>Gura<b>ble.</b> benchmark</h1>
-<p class="mu">Open this on your phone and tap Run. It takes about two minutes. Keep the screen on and stay on this page.</p>
+<p class="mu">Version 2 adds a stress test and a reload test. Open this on your phone and tap a Run button. The benchmark takes about two minutes, the stress test about two more. Keep the screen on and stay on this page.</p>
 <div class="card" id="ban"></div>
 <div class="card"><div id="info">Starting…</div></div>
 <canvas id="cv"></canvas>
 <button id="go">Run benchmark</button>
+<button id="sg">Run stress test</button>
+<button class="s" id="rl">Test save and reload</button>
 <label class="b">Optional: use my photo on all 10 layers<input id="ph" type="file" accept="image/*" hidden></label>
-<p class="mu" style="margin-top:12px">The last test makes a 4000 × 4000 px image, which is heavy. If your browser restarts, reopen this page. It will show where it stopped, and that counts as a result.</p>
+<p class="mu" style="margin-top:12px">The last test makes a 4000 × 4000 px image, which is heavy. If your browser restarts, reopen this page. It will show where it stopped, and that counts as a result. The stress test keeps adding big layers until your phone slows or runs out of memory, so a restart there is expected on some phones. Graphics memory figures are our own estimate, because a browser cannot read the real number.</p>
 <div class="card" id="res"></div>
 <button class="s" id="cp">Copy results</button>
 <button class="s" id="rs">Clear saved results</button>
 <script>
 const $=s=>document.querySelector(s),LS='gurable.bench.',tick=()=>new Promise(r=>setTimeout(r,16)),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const ROWS=[['rf','Display refresh',''],['drag','Dragging 10 layers','30 fps or more (ideal 60)'],['zoom','Zoom and pan','30 fps or more (ideal 60)'],['grad','Gradient preview','300 ms or less (ideal 100)'],['blur','Blur preview','500 ms or less (ideal 250)'],['nblur','Blur at full size, for comparison','no target'],['glow','Glow preview','500 ms or less'],['undo','Apply and undo, 50 times','no leaks, no slowdown'],['e2','Export 2000 × 2000 PNG','15 s or less (ideal 10)'],['e4','Export 4000 × 4000 PNG','60 s or less (ideal 30)'],['ctx','WebGL context losses','0']];
-let R=JSON.parse(localStorage.getItem(LS+'r')||'{}'),gl,cv=$('#cv'),L=[],live=0,P={},loc={},pid=0,PX=new Uint8Array(4),lost=0,S0,Q1,Q2,W,H,QB,info='';
+const ROWS=[['rf','Display refresh',''],['drag','Dragging 10 layers','30 fps or more (ideal 60)'],['zoom','Zoom and pan','30 fps or more (ideal 60)'],['grad','Gradient preview','300 ms or less (ideal 100)'],['blur','Blur preview','500 ms or less (ideal 250)'],['nblur','Blur at full size, for comparison','no target'],['glow','Glow preview','500 ms or less'],['undo','Apply and undo, 50 times','no leaks, no slowdown'],['e2','Export 2000 × 2000 PNG','15 s or less (ideal 10)'],['e4','Export 4000 × 4000 PNG','60 s or less (ideal 30)'],['s2','Stress: 2000 px layers','smooth up to the 600 MB line'],['s4','Stress: 4000 px layers','smooth up to the 600 MB line'],['plan','4 GB planning line, about 600 MB','both held smoothly'],['rl','Save, reload, restore','data comes back'],['ctx','WebGL context losses','0']];
+let R=JSON.parse(localStorage.getItem(LS+'r')||'{}'),gl,cv=$('#cv'),L=[],live=0,P={},loc={},pid=0,PX=new Uint8Array(4),lost=0,S0,Q1,Q2,W,H,QB,info='',mem=0,photo=null,CAP=2048;
 function save(){localStorage.setItem(LS+'r',JSON.stringify(R))}
 function draw(){$('#res').innerHTML=ROWS.map(([k,a,t])=>{const r=R[k],s=r?(r.ok===true?'P':r.ok===false?'F':'I'):'W';return`<div class="r"><div>${a}<small>${t?'Target: '+t+'. ':''}${r?r.txt:'Not run yet'}</small></div><div class="st ${s}">${{P:'PASS',F:'FAIL',I:'INFO',W:'…'}[s]}</div></div>`}).join('')}
 function set(k,txt,ok){R[k]={txt,ok:ok===undefined?null:ok};save();draw()}
@@ -61,12 +63,12 @@ QB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,QB);gl.bufferData(gl.ARRAY_BU
 S0=mk(W,H);Q1=mk(W>>2,H>>2);Q2=mk(W>>2,H>>2);build();
 const d=gl.getExtension('WEBGL_debug_renderer_info');
 info=`GPU: ${d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):'hidden'}. Max texture: ${gl.getParameter(gl.MAX_TEXTURE_SIZE)} px. Screen ${screen.width}×${screen.height}, ratio ${devicePixelRatio}. Cores: ${navigator.hardwareConcurrency||'?'}. RAM hint: ${navigator.deviceMemory?navigator.deviceMemory+' GB':'hidden'}. Canvas ${W}×${H}. ${navigator.userAgent}`;$('#info').textContent=info}
-function tex(w,h,img){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(img)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
+function tex(w,h,img){const t=gl.createTexture();t._b=w*h*4;mem+=t._b;gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);if(img)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
 function mk(w,h){const t=tex(w,h),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);live++;return{t,f,w,h}}
-function del(o){gl.deleteTexture(o.t);gl.deleteFramebuffer(o.f);live--}
+const fr=t=>{gl.deleteTexture(t);mem-=t._b};function del(o){fr(o.t);gl.deleteFramebuffer(o.f);live--}
 function art(i,img){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.beginPath();x.roundRect?x.roundRect(0,0,1024,1024,140):x.rect(0,0,1024,1024);x.clip();
 if(img)x.drawImage(img,0,0,1024,1024);else{const g=x.createLinearGradient(0,0,1024,1024);g.addColorStop(0,`hsl(${i*36},80%,62%)`);g.addColorStop(1,`hsl(${i*36+60},85%,38%)`);x.fillStyle=g;x.fillRect(0,0,1024,1024);for(let k=0;k<14;k++){x.fillStyle=`hsla(${i*36+k*20},90%,${40+k*3}%,.35)`;x.beginPath();x.arc((i*173+k*251)%900+60,(i*97+k*313)%900+60,60+k*14,0,7);x.fill()}x.fillStyle='rgba(255,255,255,.9)';x.font='bold 220px sans-serif';x.fillText(i+1,60,300)}return c}
-function build(img){L.forEach(l=>gl.deleteTexture(l.t));L=[];for(let i=0;i<10;i++)L.push({t:tex(0,0,art(i,img)),x:.15+(i*37%70)/100,y:.15+(i*53%70)/100,s:.5+(i*13%30)/100,r:i*.6,o:.92})}
+function build(img){L.forEach(l=>fr(l.t));L=[];for(let i=0;i<10;i++)L.push({t:tex(1024,1024,art(i,img)),x:.15+(i*37%70)/100,y:.15+(i*53%70)/100,s:.5+(i*13%30)/100,r:i*.6,o:.92})}
 function scene(dst,sw,sh,ox,oy,w,h,fl,vw,tm){gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(.95,.95,.96,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const p=P.l;gl.useProgram(p);
 gl.uniform2f(u(p,'uS'),sw,sh);gl.uniform2f(u(p,'uO'),ox,oy);gl.uniform2f(u(p,'uT'),w,h);gl.uniform1f(u(p,'uF'),fl);gl.uniform3f(u(p,'uV'),vw[0],vw[1],vw[2]);gl.uniform1i(u(p,'t'),0);
 L.forEach((l,i)=>{const a=tm?Math.sin(tm/600+i)*.07:0,b=tm?Math.cos(tm/700+i*1.3)*.07:0;gl.uniform2f(u(p,'uP'),l.x+a,l.y+b);gl.uniform1f(u(p,'uSz'),l.s);gl.uniform1f(u(p,'uR'),l.r+(tm?tm/2000:0));gl.uniform1f(u(p,'o'),l.o);gl.bindTexture(gl.TEXTURE_2D,l.t);gl.drawArrays(5,0,4)})}
@@ -83,6 +85,40 @@ const heap=()=>performance.memory?performance.memory.usedJSHeapSize/1048576:null
 async function exp(S){const T=1024,t0=performance.now(),f=mk(T,T),px=new Uint8Array(T*T*4),out=document.createElement('canvas');out.width=out.height=S;const o=out.getContext('2d');if(!o){del(f);return{txt:'The browser could not allocate a canvas this large',ok:false}}
 for(let y=0;y<S;y+=T)for(let x=0;x<S;x+=T){const w=Math.min(T,S-x),h=Math.min(T,S-y);scene(f,S,S,x,y,w,h,-1,[1,0,0],0);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);o.putImageData(new ImageData(new Uint8ClampedArray(px.buffer,0,w*h*4),w,h),x,y);await tick()}
 del(f);const b=await new Promise(r=>out.toBlob(r,'image/png'));out.width=out.height=0;const ms=performance.now()-t0;return b?{ms,txt:`${(ms/1000).toFixed(1)} s, file ${(b.size/1048576).toFixed(1)} MB`}:{txt:'The browser could not encode the PNG',ok:false}}
+async function stress(S,k){
+const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),big=[],base=mem;
+if(photo)x.drawImage(photo,0,0,S,S);else{const g=x.createLinearGradient(0,0,S,S);g.addColorStop(0,'#ff0bc8');g.addColorStop(1,'#1e88ff');x.fillStyle=g;x.fillRect(0,0,S,S);for(let i=0;i<60;i++){x.fillStyle=`hsla(${i*23},85%,55%,.4)`;x.beginPath();x.arc(S*(i*37%100)/100,S*(i*61%100)/100,S*.05,0,7);x.fill()}}
+let why='it reached the test limit',okN=0,okMB=0,plan=null;
+while(mem-base<CAP*1048576){
+big.push(tex(S,S,c));
+if(gl.getError()===gl.OUT_OF_MEMORY||gl.isContextLost()){why='the phone ran out of graphics memory';break}
+const n=big.length,est=(mem-base)/1048576;
+const s=stats(await loop(450,tm=>{scene(null,W,H,0,0,W,H,1,[1,0,0],tm);big.forEach((t,i)=>{gl.uniform2f(u(P.l,'uP'),.2+(i*37%60)/100,.2+(i*53%60)/100);gl.uniform1f(u(P.l,'uSz'),.4);gl.uniform1f(u(P.l,'uR'),i*.3+tm/3000);gl.uniform1f(u(P.l,'o'),.5);gl.bindTexture(gl.TEXTURE_2D,t);gl.drawArrays(5,0,4)})}));
+if(s.fps>=30){okN=n;okMB=est}
+if(plan===null&&est>=600)plan={n,fps:s.fps,ok:s.fps>=30};
+set(k,`${n} layers, about ${est.toFixed(0)} MB, ${s.fps.toFixed(0)} fps so far`);
+if(s.fps<24){why='it slowed below 24 fps';break}
+await tick()}
+big.forEach(fr);c.width=c.height=0;
+set(k,`Smooth (30 fps or more) up to ${okN} layers, about ${okMB.toFixed(0)} MB. It stopped because ${why}.${mem===base?'':' Memory was not fully released.'}`);
+return plan}
+async function runStress(){const g=$('#go'),b=$('#sg');g.disabled=b.disabled=true;$('#ban').style.display='none';let p2,p4;
+try{
+await stage('Stress, 2000 px layers',async()=>{p2=await stress(2000,'s2')});
+await stage('Stress, 4000 px layers',async()=>{p4=await stress(4000,'s4')});
+const f=p=>p?`${p.n} layers at ${p.fps.toFixed(0)} fps`:'not reached';
+set('plan',`At the 600 MB line: 2000 px, ${f(p2)}. 4000 px, ${f(p4)}.`,!!(p2&&p2.ok&&p4&&p4.ok));
+set('ctx',lost+' lost',lost==0);localStorage.setItem(LS+'s','done')}
+catch(e){set('ctx',String(e.message||e),false);localStorage.setItem(LS+'s','done')}
+scr(0);g.disabled=b.disabled=false;g.textContent='Run benchmark';b.textContent='Run stress test again'}
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('gurable-bench',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function rlSave(){const t0=performance.now(),b=new Uint8Array(20<<20);for(let i=0;i<b.length;i+=4096)b[i]=(i/4096)&255;
+try{const d=await idb();await new Promise((res,rej)=>{const x=d.transaction('p','readwrite');x.objectStore('p').put(b.buffer,'proj');x.oncomplete=res;x.onerror=()=>rej(x.error)});localStorage.setItem(LS+'rl',JSON.stringify({ms:performance.now()-t0}));location.reload()}
+catch(e){set('rl','Could not save: '+e.message,false)}}
+async function rlCheck(){const m=localStorage.getItem(LS+'rl');if(!m)return;localStorage.removeItem(LS+'rl');const w=JSON.parse(m),t0=performance.now();
+try{const d=await idb(),b=await new Promise((res,rej)=>{const q=d.transaction('p').objectStore('p').get('proj');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});let ok=!!b&&b.byteLength==20<<20;if(ok){const v=new Uint8Array(b);for(let i=0;i<v.length;i+=4096)if(v[i]!==((i/4096)&255)){ok=false;break}}
+set('rl',ok?`Saved 20 MB in ${w.ms.toFixed(0)} ms, reloaded the page, and got it back intact in ${(performance.now()-t0).toFixed(0)} ms`:'The saved data did not come back intact after the reload',ok)}
+catch(e){set('rl','Could not read the saved data: '+e.message,false)}}
 async function stage(n,fn){localStorage.setItem(LS+'s',n);$('#go').textContent='Running: '+n+'…';await tick();await fn();if(gl.isContextLost()||lost)throw Error('WebGL context was lost during '+n);await wait(400)}
 async function run(){$('#go').disabled=true;R={};save();draw();$('#ban').style.display='none';
 try{
@@ -103,11 +139,11 @@ scr(0);$('#go').disabled=false;$('#go').textContent='Run again'}
 function report(){return 'Gurable benchmark report\n'+new Date().toISOString()+'\n'+info+'\n\n'+ROWS.map(([k,a,t])=>{const r=R[k];return a+': '+(r?r.txt+(r.ok===true?' [PASS]':r.ok===false?' [FAIL]':''):'not run')+(t?' (target: '+t+')':'')}).join('\n')+(localStorage.getItem(LS+'s')!=='done'&&localStorage.getItem(LS+'s')?'\nSTOPPED DURING: '+localStorage.getItem(LS+'s'):'')}
 $('#cp').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);$('#cp').textContent='Copied. Paste it to Claude'}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='width:100%;height:160px';$('#cp').after(a);a.select();$('#cp').textContent='Select the text above and copy it'}};
 $('#rs').onclick=()=>{R={};localStorage.removeItem(LS+'s');save();draw();$('#ban').style.display='none'};
-$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{build(i);scr(0);URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
-$('#go').onclick=run;
+$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{photo=i;build(i);scr(0)};i.src=URL.createObjectURL(f)};
+$('#go').onclick=run;$('#sg').onclick=runStress;$('#rl').onclick=rlSave;
 try{initGL();scr(0)}catch(e){$('#info').textContent='Problem: '+e.message;$('#go').disabled=true}
 const ls=localStorage.getItem(LS+'s');if(ls&&ls!=='done'){const b=$('#ban');b.style.display='block';b.innerHTML='<b>The last run stopped during “'+ls+'”.</b> The page probably restarted or crashed. That counts as a result. Partial results are below.'}
-draw();
+draw();rlCheck();
 </script>
 </body>
 </html>

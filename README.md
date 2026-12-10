@@ -16,3 +16,8 @@ A single-page speed test for Gurable's editing engine. It checks whether a budge
 If the browser restarts during the 4000 px export, reopen the page. It will show where the run stopped.
 
 Results from a phone are what count. Nothing here has been timed on a real phone yet.
+
+## Version 2: stress test and reload test
+- **Run stress test** adds big layers (2000 px, then 4000 px) one at a time until the phone slows below 24 fps or runs out of graphics memory. It reports how many layers stayed smooth. The 600 MB "planning line" is our estimate of what a 4 GB phone can safely hold. It is a guess, not a measured limit.
+- **Test save and reload** saves 20 MB to the browser, reloads the page, and checks the data came back intact. This is how the app's auto-save will work.
+- If the browser restarts during the stress test, reopen the page. The last result it saved is shown.
