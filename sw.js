@@ -1,4 +1,4 @@
-const C='gurable-m1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'])).then(()=>self.skipWaiting())));
+const C='gurable-m2';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "logo-light.png", "logo-dark.png", "fonts/poppins.woff", "fonts/poppins-bold.woff", "fonts/poppins-black.woff", "fonts/spartan.woff", "fonts/spartan-black.woff", "fonts/intrepid.woff", "fonts/motor-oil.woff", "fonts/hellas-fun.woff", "fonts/sans-serif-bold.woff", "fonts/geoform.woff", "fonts/taller.woff", "fonts/doctor-glitch.woff", "fonts/chunko-bold.woff", "fonts/nimbus-sans.woff", "fonts/nimbus-bold.woff"])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>{const f=fetch(e.request).then(n=>{if(n.ok)caches.open(C).then(c=>c.put(e.request,n.clone()));return n}).catch(()=>r);return r||f}))});
